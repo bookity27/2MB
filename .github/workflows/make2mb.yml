@@ -1,0 +1,21 @@
+name: Create 124MB txt file
+
+on:
+  workflow_dispatch:
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate 124MB text file
+        run: |
+          # Decimal 124 MB = 124,000,000 bytes (use 130023424 for 124 MiB)
+          yes "Sample text line for testing purposes" | head -c 124000000 > dummy_124mb.txt
+          ls -lh dummy_124mb.txt
+
+      - name: Upload as Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dummy-124mb-txt
+          path: dummy_124mb.txt
+          retention-days: 1
